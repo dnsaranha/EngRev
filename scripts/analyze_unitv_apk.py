@@ -105,7 +105,7 @@ def main() -> int:
     report = {
         "apk": apk.name, "size_bytes": apk.stat().st_size, "sha256": sha256(apk),
         "zip_entries": len(names), "zip_test": "passed",
-        "package_hint": APP_PACKAGE, "dex_files": [n for n in names if re.fullmatch(r"classes\\d*\\.dex", n)],
+        "package_hint": APP_PACKAGE, "dex_files": [n for n in names if re.fullmatch(r"classes\d*\.dex", n)],
         "resource_counts": dict(sorted(counts.items())), "assets_index": sorted(assets),
         "fonts": sorted(fonts), "native_libraries": sorted(native),
         "app_package_string_samples": sorted(package_classes)[:300],
