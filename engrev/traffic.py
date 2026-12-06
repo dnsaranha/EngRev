@@ -1,11 +1,12 @@
 """mitmproxy addon writing observed HTTP flow metadata to JSONL."""
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
 class EngRevCapture:
-    def __init__(self, output="reports/traffic.jsonl"):
-        self.output = Path(output)
+    def __init__(self, output=None):
+        self.output = Path(output or os.environ.get("ENGREV_TRAFFIC_OUTPUT", "reports/traffic.jsonl"))
         self.output.parent.mkdir(parents=True, exist_ok=True)
     def response(self, flow):
         req, resp = flow.request, flow.response
@@ -19,7 +20,7 @@ class EngRevCapture:
             "response_content_type": resp.headers.get("content-type") if resp else None,
             "response_size": len(resp.raw_content or b"") if resp else 0
         }
-        with self.output.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+        with self.output.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 addons = [EngRevCapture()]
