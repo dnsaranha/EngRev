@@ -1,12 +1,15 @@
 """FastAPI web interface for APK analysis."""
 import tempfile
 from pathlib import Path
+
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse
+
 from .analyzer import APKAnalysisError, analyze_apk
 
 app = FastAPI(title="EngRev", version="0.1.0")
 MAX_UPLOAD = 250 * 1024 * 1024
+
 
 @app.get("/", response_class=HTMLResponse)
 def home():
@@ -21,7 +24,7 @@ def health():
     return {"status": "ok", "service": "engrev"}
 
 @app.post("/api/analyze")
-async def analyze(file: UploadFile = File(...)):
+async def analyze(file: UploadFile = File(...)):  # noqa: B008
     if not file.filename or not file.filename.lower().endswith(".apk"):
         raise HTTPException(400, "Envie um arquivo .apk.")
     data = await file.read(MAX_UPLOAD + 1)
