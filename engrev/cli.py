@@ -2,7 +2,9 @@
 import argparse
 import json
 from pathlib import Path
+
 from .analyzer import analyze_apk
+
 
 def main():
     parser = argparse.ArgumentParser(prog="engrev")
