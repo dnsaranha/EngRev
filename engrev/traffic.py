@@ -14,7 +14,7 @@ class EngRevCapture:
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "method": req.method, "scheme": req.scheme, "host": req.host,
             "port": req.port, "path": req.path, "url": req.pretty_url,
-            "request_headers": dict(req.headers),
+            "request_headers": {k: ("[REDACTED]" if k.lower() in {"authorization", "proxy-authorization", "cookie", "set-cookie"} else v) for k, v in req.headers.items()},
             "request_size": len(req.raw_content or b""),
             "status_code": resp.status_code if resp else None,
             "response_content_type": resp.headers.get("content-type") if resp else None,
