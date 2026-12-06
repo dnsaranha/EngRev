@@ -13,6 +13,11 @@ Criar uma implementação Android independente, compilável e evolutiva, usando 
 - Metadados de build indicam Android Gradle Plugin 8.13.2.
 - A inspeção estrutural não revela por si só o backend, regras de negócio, endpoints funcionais nem direitos de uso dos conteúdos.
 
+## Escopo funcional confirmado
+- Plataforma: Android.
+- Não implementar login, cadastro, QR login, autenticação ou telas de conta que dependam de autenticação.
+- Não integrar endpoints, hosts, tokens ou serviços identificados no APK original.
+
 ## Projeto Android independente
 O diretório `android-rebuild/` contém um primeiro aplicativo Android em Kotlin + Jetpack Compose:
 - navegação inferior: Início, Ao vivo, Filmes, Séries e Minha lista;
@@ -29,7 +34,7 @@ O diretório `android-rebuild/` contém um primeiro aplicativo Android em Kotlin
 
 ## Próximas etapas
 1. Executar build e testes em CI com Android SDK.
-2. Inspecionar Manifest, recursos e DEX com ferramentas reproduzíveis (Apktool/JADX/Androguard), registrando evidências e limitações.
+2. Inspecionar Manifest, recursos e DEX com Apktool/JADX, registrando evidências e limitações. A análise completa ainda está pendente da execução real dessas ferramentas sobre o APK.
 3. Produzir inventário de telas e fluxos observáveis sem copiar conteúdo proprietário.
-4. Definir backend autorizado para catálogo, autenticação e playback.
+4. Definir backend autorizado para catálogo, lista pessoal e playback, sem exigir login.
 5. Implementar persistência, acessibilidade, estados de erro/loading e testes instrumentados.
