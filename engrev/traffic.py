@@ -1,8 +1,9 @@
 """mitmproxy addon writing observed HTTP flow metadata to JSONL."""
 import json
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+
 
 class EngRevCapture:
     def __init__(self, output=None):
@@ -11,7 +12,7 @@ class EngRevCapture:
     def response(self, flow):
         req, resp = flow.request, flow.response
         record = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "method": req.method, "scheme": req.scheme, "host": req.host,
             "port": req.port, "path": req.path, "url": req.pretty_url,
             "request_headers": {k: ("[REDACTED]" if k.lower() in {"authorization", "proxy-authorization", "cookie", "set-cookie"} else v) for k, v in req.headers.items()},
