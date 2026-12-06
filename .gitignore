@@ -15,6 +15,3 @@ artifacts/
 *.jks
 *.keystore
 mitmproxy-ca.pem
-
-# Unitv APK analysis outputs (keep full decompilation local)
-reports/unitv/

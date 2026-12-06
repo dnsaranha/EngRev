@@ -1,0 +1,5 @@
+{
+  "name": "EngRev",
+  "description": "Authorized Android APK static and dynamic analysis toolkit",
+  "requestFramePermissions": []
+}
