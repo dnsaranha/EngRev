@@ -1,5 +1,6 @@
 """Static APK analysis with safe ZIP inspection and optional Apktool decoding."""
 from __future__ import annotations
+
 import re
 import shutil
 import subprocess
@@ -8,8 +9,9 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 ANDROID = "{http://schemas.android.com/apk/res/android}"
-URL_RE = re.compile(rb"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+", re.I)
+URL_RE = re.compile(rb"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+", re.IGNORECASE)
 SECRET_RE = re.compile(rb"(?i)(api[_-]?key|access[_-]?token|client[_-]?secret)[\\\"' :=]{1,8}[A-Za-z0-9_./+\\-]{12,}")
+
 
 class APKAnalysisError(Exception):
     """Invalid APK or analysis failure."""
