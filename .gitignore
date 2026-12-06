@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+uploads/
+reports/
+artifacts/
+*.apk
+*.aab
+*.jks
+*.keystore
+mitmproxy-ca.pem
