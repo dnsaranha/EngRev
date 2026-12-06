@@ -1,4 +1,20 @@
-reports/unitv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+uploads/
+reports/
+artifacts/
 *.apk
-*.apks
 *.aab
+*.jks
+*.keystore
+mitmproxy-ca.pem
+
+# Unitv APK analysis outputs (keep full decompilation local)
+reports/unitv/
