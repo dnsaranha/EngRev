@@ -1,6 +1,9 @@
 import zipfile
+
 import pytest
+
 from engrev.analyzer import APKAnalysisError, analyze_apk
+
 
 def make_apk(path):
     with zipfile.ZipFile(path, "w") as z:
