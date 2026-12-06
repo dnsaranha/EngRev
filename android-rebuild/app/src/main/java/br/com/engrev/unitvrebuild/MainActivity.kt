@@ -1,6 +1,6 @@
 package br.com.engrev.unitvrebuild
 
-import android.os.Bundle
+import android.os.Bundle\nimport android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -21,7 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.dp\nimport androidx.compose.ui.viewinterop.AndroidView\nimport androidx.compose.ui.platform.LocalContext\nimport androidx.compose.runtime.DisposableEffect\nimport androidx.media3.common.MediaItem as ExoMediaItem\nimport androidx.media3.exoplayer.ExoPlayer\nimport androidx.media3.ui.PlayerView
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
@@ -148,15 +148,58 @@ private fun DetailScreen(item: MediaItem?, onPlay: () -> Unit) {
 
 @Composable
 private fun PlayerScreen() {
-    Column(
-        Modifier.fillMaxSize().padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    val context = LocalContext.current
+    var streamUrl by remember { mutableStateOf("") }
+    var activeUrl by remember { mutableStateOf<String?>(null) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val player = remember {
+        ExoPlayer.Builder(context).build().apply { playWhenReady = false }
+    }
+
+    DisposableEffect(player) {
+        onDispose { player.release() }
+    }
+
+    Column(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("PLAYER", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
-        Spacer(Modifier.height(12.dp))
-        Text("Nenhuma mídia configurada", style = MaterialTheme.typography.titleLarge)
-        Text("A reprodução será habilitada após integrar uma origem própria ou licenciada.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Reproduzir mídia autorizada", style = MaterialTheme.typography.headlineSmall)
+        Text("Informe uma URL de mídia que você possui ou tem licença para reproduzir. O app não fornece canais ou catálogo.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedTextField(
+            value = streamUrl,
+            onValueChange = { streamUrl = it; error = null },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("URL da mídia (HTTPS)") },
+            singleLine = true
+        )
+        Button(onClick = {
+            val parsed = Uri.parse(streamUrl.trim())
+            if ((parsed.scheme == "https" || parsed.scheme == "http") && !parsed.host.isNullOrBlank()) {
+                activeUrl = streamUrl.trim()
+                error = null
+                player.setMediaItem(ExoMediaItem.fromUri(activeUrl!!))
+                player.prepare()
+                player.play()
+            } else {
+                error = "Informe uma URL HTTP(S) válida."
+            }
+        }, enabled = streamUrl.isNotBlank()) { Text("Reproduzir") }
+        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        if (activeUrl != null) {
+            AndroidView(
+                factory = { viewContext -> PlayerView(viewContext).apply { this.player = player } },
+                modifier = Modifier.fillMaxWidth().height(230.dp),
+                update = { it.player = player }
+            )
+            Text("Fonte: $activeUrl", style = MaterialTheme.typography.bodySmall)
+            OutlinedButton(onClick = { player.pause(); player.clearMediaItems(); activeUrl = null }) {
+                Text("Parar reprodução")
+            }
+        } else {
+            Box(
+                Modifier.fillMaxWidth().weight(1f).background(MaterialTheme.colorScheme.surface),
+                contentAlignment = Alignment.Center
+            ) { Text("Aguardando uma fonte de mídia autorizada") }
+        }
     }
 }
