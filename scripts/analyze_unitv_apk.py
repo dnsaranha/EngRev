@@ -97,7 +97,7 @@ def main() -> int:
                 urls.add(match.decode("latin-1", "ignore"))
 
     for s in dex_strings:
-        for match in re.findall(r"https?://[A-Za-z0-9.-]+(?::\d+)?(?:/[^\\s'\\"<>]*)?", s):
+        for match in re.findall(r"https?://[A-Za-z0-9.-]+(?::\d+)?", s):
             urls.add(match)
         if "/film-api/" in s or "/v2/open/" in s:
             api_paths.add(s.lstrip("!#$%&'()*+,-./0123456789:;<> "))
